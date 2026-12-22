@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜語烘焙坊 Sweet Whisper Patisserie | 法日手作精品蛋糕</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts (Noto Serif TC, Noto Sans TC, Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        // 延續樹狀圖的草莓奶油粉與陶土玫瑰色系
+                        berryPink: {
+                            50: '#FFF8F7',
+                            100: '#FCECEB',
+                            200: '#F8D7D5', // 樹狀圖節點暖粉色
+                            300: '#F1B5B1',
+                            400: '#E08985',
+                            500: '#C86D6D', // 主強調色
+                            600: '#AD5353',
+                            700: '#8E3E3E',
+                        },
+                        creamVanilla: {
+                            50: '#FFFBF8',
+                            100: '#FAF3EC',
+                            200: '#F2E5D7',
+                        },
+                        espresso: {
+                            700: '#5C4548',
+                            800: '#4A3638',
+                            900: '#3D2C2E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 數位名片 3D 翻轉動效 */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* 頂部公告跑馬燈無限平滑捲動 */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 28s linear infinite;
+        }
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-creamVanilla-50 text-espresso-900 antialiased selection:bg-berryPink-200 selection:text-espresso-900">
+
+    <!-- ==================== 頂部公告跑馬燈 (Announcement Marquee) ==================== -->
+    <div class="marquee-container w-full bg-berryPink-600 text-white text-xs sm:text-sm py-2 overflow-hidden relative z-50 border-b border-berryPink-700/40">
+        <div class="marquee-track flex items-center whitespace-nowrap">
+            <span class="px-8 flex items-center gap-2 font-medium" data-i18n="marqueeText">
+                <i class="fa-solid fa-bullhorn text-amber-200"></i>
+                新開幕優惠：全館手工蛋糕任選兩件享 9 折、滿千免運 ｜ 聖誕草莓季限定開放預訂中 ｜ 每日清晨新鮮現做，限量供應
+            </span>
+            <span class="px-8 flex items-center gap-2 font-medium" data-i18n="marqueeText">
+                <i class="fa-solid fa-bullhorn text-amber-200"></i>
+                新開幕優惠：全館手工蛋糕任選兩件享 9 折、滿千免運 ｜ 聖誕草莓季限定開放預訂中 ｜ 每日清晨新鮮現做，限量供應
+            </span>
+            <span class="px-8 flex items-center gap-2 font-medium" data-i18n="marqueeText">
+                <i class="fa-solid fa-bullhorn text-amber-200"></i>
+                新開幕優惠：全館手工蛋糕任選兩件享 9 折、滿千免運 ｜ 聖誕草莓季限定開放預訂中 ｜ 每日清晨新鮮現做，限量供應
+            </span>
+            <span class="px-8 flex items-center gap-2 font-medium" data-i18n="marqueeText">
+                <i class="fa-solid fa-bullhorn text-amber-200"></i>
+                新開幕優惠：全館手工蛋糕任選兩件享 9 折、滿千免運 ｜ 聖誕草莓季限定開放預訂中 ｜ 每日清晨新鮮現做，限量供應
+            </span>
+        </div>
+    </div>
+
+    <!-- ==================== 頂部導覽列 (Navigation) ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-creamVanilla-50/90 backdrop-blur-md border-b border-berryPink-200/70 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- 品牌 Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-berryPink-200 border border-berryPink-400/50 flex items-center justify-center text-berryPink-700 shadow-sm group-hover:bg-berryPink-500 group-hover:text-white transition-colors">
+                        <!-- 精緻蛋糕 SVG 圖示 -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+                            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
+                            <path d="M2 21h20"/>
+                            <path d="M7 8v3"/>
+                            <path d="M12 8v3"/>
+                            <path d="M17 8v3"/>
+                            <path d="M7 4h.01"/>
+                            <path d="M12 4h.01"/>
+                            <path d="M17 4h.01"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-espresso-900 block leading-none">甜語烘焙坊</span>
+                        <span class="text-[11px] tracking-widest text-berryPink-600 uppercase font-medium">Sweet Whisper</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽選單 (嚴格對應樹狀圖) -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+                    <a href="#home" data-nav="home" data-i18n="navHome" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium bg-berryPink-200/70 text-espresso-900 transition-all">首頁</a>
+                    <a href="#brand-story" data-nav="brand-story" data-i18n="navStory" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-espresso-700 hover:bg-berryPink-100 hover:text-berryPink-700 transition-all">店名介紹</a>
+                    <a href="#signature" data-nav="signature" data-i18n="navSignature" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-espresso-700 hover:bg-berryPink-100 hover:text-berryPink-700 transition-all">招牌商品</a>
+                    <a href="#bestsellers" data-nav="bestsellers" data-i18n="navBestsellers" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-espresso-700 hover:bg-berryPink-100 hover:text-berryPink-700 transition-all">本店熱銷</a>
+                    <a href="#influencers" data-nav="influencers" data-i18n="navInfluencers" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-espresso-700 hover:bg-berryPink-100 hover:text-berryPink-700 transition-all">網紅推薦</a>
+                    <a href="#business-card" data-nav="business-card" data-i18n="navCard" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-espresso-700 hover:bg-berryPink-100 hover:text-berryPink-700 transition-all">名片</a>
+                </nav>
+
+                <!-- 右側多語系切換、預訂籃與手機選單按鈕 -->
+                <div class="flex items-center gap-2">
+                    <!-- 中 / 英 / 日文 多語系切換 (i18n) -->
+                    <div class="hidden sm:flex items-center bg-berryPink-100/90 border border-berryPink-200 rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button type="button" onclick="setLanguage('zh')" data-lang="zh" class="lang-btn px-2 py-1 rounded-lg bg-white text-berryPink-700 shadow-xs transition-all">繁中</button>
+                        <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-espresso-700 hover:text-berryPink-700 transition-all">EN</button>
+                        <button type="button" onclick="setLanguage('ja')" data-lang="ja" class="lang-btn px-2 py-1 rounded-lg text-espresso-700 hover:text-berryPink-700 transition-all">日本語</button>
+                    </div>
+
+                    <button id="open-cart-btn" aria-label="開啟預訂清單" class="relative px-3.5 py-2 rounded-xl bg-berryPink-500 text-white text-sm font-medium hover:bg-berryPink-600 shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline" data-i18n="cartBtn">預訂清單</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold bg-white text-berryPink-600 rounded-full">0</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="開啟導覽選單" class="md:hidden p-2.5 rounded-xl text-espresso-800 hover:bg-berryPink-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-creamVanilla-50 border-b border-berryPink-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <!-- 手機版多語系切換 -->
+            <div class="flex items-center justify-center gap-2 pb-2 mb-2 border-b border-berryPink-200/70">
+                <button type="button" onclick="setLanguage('zh')" data-lang="zh" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-berryPink-700 border border-berryPink-200">繁中</button>
+                <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-espresso-700 border border-transparent">EN</button>
+                <button type="button" onclick="setLanguage('ja')" data-lang="ja" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-espresso-700 border border-transparent">日本語</button>
+            </div>
+            <a href="#home" data-i18n="navHome" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium bg-berryPink-200/70 text-espresso-900">首頁</a>
+            <a href="#brand-story" data-i18n="navStory" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-espresso-700 hover:bg-berryPink-100">店名介紹</a>
+            <a href="#signature" data-i18n="navSignature" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-espresso-700 hover:bg-berryPink-100">招牌商品</a>
+            <a href="#bestsellers" data-i18n="navBestsellers" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-espresso-700 hover:bg-berryPink-100">本店熱銷</a>
+            <a href="#influencers" data-i18n="navInfluencers" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-espresso-700 hover:bg-berryPink-100">網紅推薦</a>
+            <a href="#business-card" data-i18n="navCard" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-espresso-700 hover:bg-berryPink-100">名片</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 0. 首頁 (Hero & 網站架構導覽樹狀圖) ==================== -->
+        <section id="home" class="relative pt-10 pb-20 md:pt-16 md:pb-24 overflow-hidden bg-gradient-to-b from-berryPink-100/80 via-creamVanilla-50 to-creamVanilla-50">
+            <!-- 柔和背景裝飾圓 -->
+            <div class="absolute -top-20 right-0 w-96 h-96 bg-berryPink-200/40 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute top-40 -left-20 w-80 h-80 bg-creamVanilla-200/60 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- 首頁主視覺雙欄區塊 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-berryPink-600 border border-berryPink-200 shadow-sm mb-5" data-i18n="heroBadge">
+                            <i class="fa-solid fa-sparkles text-berryPink-400"></i>
+                            每日清晨新鮮現烤・日本中澤鮮奶油使用
+                        </span>
+                        <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-espresso-900 leading-tight mb-5" data-i18n="heroTitle">
+                            把沒說出口的溫柔，<br>
+                            揉進每一口<span class="text-berryPink-500">雲朵般甜點</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-espresso-700 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0" data-i18n="heroDesc">
+                            歡迎來到「甜語烘焙坊」。我們堅持減糖 30% 的法日式黃金配方，嚴選台灣小農鮮果與法國發酵奶油，為您的生日慶典與日常午後獻上最純粹的幸福滋味。
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                            <a href="#signature" class="px-7 py-3.5 rounded-2xl bg-berryPink-500 text-white font-medium shadow-md shadow-berryPink-500/20 hover:bg-berryPink-600 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                                <span data-i18n="heroCtaPrimary">探索招牌商品</span>
+                                <i class="fa-solid fa-cake-candles"></i>
+                            </a>
+                            <a href="#business-card" class="px-7 py-3.5 rounded-2xl bg-white text-espresso-900 font-medium border border-berryPink-200 hover:border-berryPink-400 hover:bg-berryPink-50 transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-address-card text-berryPink-500"></i>
+                                <span data-i18n="heroCtaSecondary">查看門市名片</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 右側主視覺甜點圖片 -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md">
+                            <div class="aspect-[4/3] sm:aspect-square rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-berryPink-100">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80" 
+                                    alt="甜語烘焙坊招牌草莓鮮奶油蛋糕" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x800/F8D7D5/8E3E3E?text=甜語烘焙坊+招牌蛋糕';"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                >
+                            </div>
+                            <!-- 浮動好評標籤 -->
+                            <div class="absolute -bottom-4 -left-3 sm:-left-6 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-2xl border border-berryPink-200 shadow-lg flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-berryPink-200 text-berryPink-700 flex items-center justify-center font-bold">
+                                    4.9
+                                </div>
+                                <div>
+                                    <div class="text-amber-400 text-xs flex gap-0.5">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p class="text-xs font-bold text-espresso-900 mt-0.5">超過 2,800+ 則甜蜜好評</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 網站樹狀圖快速導覽 (完全對應您提供的架構圖) -->
+                <div class="max-w-4xl mx-auto pt-8 border-t border-berryPink-200/80">
+                    <p class="text-center text-xs font-semibold tracking-widest text-espresso-700/70 mb-6">
+                        — 網站導覽樹狀圖（點擊節點快速前往各單元）—
+                    </p>
+                    <div class="flex flex-col items-center">
+                        <!-- 頂層：首頁 -->
+                        <a href="#home" class="px-9 py-3 rounded-xl bg-berryPink-200 border-2 border-berryPink-500/60 text-espresso-900 font-bold text-base shadow-sm hover:bg-berryPink-300 transition-colors">
+                            首頁
+                        </a>
+                        
+                        <!-- 樹狀連接線 (平板與桌面版顯示) -->
+                        <div class="hidden sm:block w-0.5 h-6 bg-espresso-700/40"></div>
+                        <div class="hidden sm:block w-4/5 h-0.5 bg-espresso-700/40"></div>
+                        
+                        <!-- 五大分支節點 -->
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 w-full mt-4 sm:mt-0">
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-espresso-700/40"></div>
+                                <a href="#brand-story" class="w-full text-center py-3 px-2 rounded-2xl bg-berryPink-200/90 border border-berryPink-500/50 text-espresso-900 font-medium text-sm sm:text-base shadow-sm hover:bg-berryPink-500 hover:text-white hover:-translate-y-1 transition-all">
+                                    店名介紹
+                                </a>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-espresso-700/40"></div>
+                                <a href="#signature" class="w-full text-center py-3 px-2 rounded-2xl bg-berryPink-200/90 border border-berryPink-500/50 text-espresso-900 font-medium text-sm sm:text-base shadow-sm hover:bg-berryPink-500 hover:text-white hover:-translate-y-1 transition-all">
+                                    招牌商品
+                                </a>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-espresso-700/40"></div>
+                                <a href="#bestsellers" class="w-full text-center py-3 px-2 rounded-2xl bg-berryPink-200/90 border border-berryPink-500/50 text-espresso-900 font-medium text-sm sm:text-base shadow-sm hover:bg-berryPink-500 hover:text-white hover:-translate-y-1 transition-all">
+                                    本店熱銷
+                                </a>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-espresso-700/40"></div>
+                                <a href="#influencers" class="w-full text-center py-3 px-2 rounded-2xl bg-berryPink-200/90 border border-berryPink-500/50 text-espresso-900 font-medium text-sm sm:text-base shadow-sm hover:bg-berryPink-500 hover:text-white hover:-translate-y-1 transition-all">
+                                    網紅推薦
+                                </a>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 flex flex-col items-center">
+                                <div class="hidden sm:block w-0.5 h-5 bg-espresso-700/40"></div>
+                                <a href="#business-card" class="w-full text-center py-3 px-2 rounded-2xl bg-berryPink-200/90 border border-berryPink-500/50 text-espresso-900 font-medium text-sm sm:text-base shadow-sm hover:bg-berryPink-500 hover:text-white hover:-translate-y-1 transition-all">
+                                    名片
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 1. 店名介紹 (Brand & Shop Story) ==================== -->
+        <section id="brand-story" class="py-20 md:py-24 bg-white border-t border-berryPink-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-berryPink-500 font-semibold text-xs sm:text-sm tracking-widest uppercase">BRAND STORY</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-1" data-i18n="sectionStory">店名介紹</h2>
+                    <div class="w-12 h-1 bg-berryPink-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- 左側烘焙故事氛圍照 -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl overflow-hidden shadow-lg border-4 border-berryPink-100 aspect-[4/3] lg:aspect-[4/5]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" 
+                                alt="甜語烘焙坊主廚手作過程" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x750/F8D7D5/8E3E3E?text=主廚手作工藝';"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/70 via-transparent to-transparent flex items-end p-6">
+                                <div class="text-white">
+                                    <p class="text-xs text-berryPink-200 tracking-wider">FOUNDED IN 2019</p>
+                                    <p class="font-serif text-lg font-bold mt-0.5">主廚 蘇語晴（Claire Su）</p>
+                                    <p class="text-xs text-creamVanilla-100/90 mt-1">藍帶東京分校法式甜點認證・十年烘焙資歷</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側店名由來與三大堅持 -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-berryPink-100 text-berryPink-700 text-xs font-semibold">
+                            「甜語 Sweet Whisper」的由來
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 leading-snug">
+                            用一塊蛋糕的時間，<br>訴說日常裡最動聽的「甜蜜絮語」
+                        </h3>
+                        <p class="text-espresso-700 leading-relaxed">
+                            許多時候，感謝、祝福與思念難以直接說出口。創辦人蘇主廚希望「<strong>甜語烘焙坊</strong>」能成為傳遞情感的媒介——當親友圍坐在一起切開蛋糕的瞬間，柔和不膩口的香氣便成了最溫柔的語言。
+                        </p>
+                        <p class="text-espresso-700 leading-relaxed">
+                            我們融合法式甜點的細膩層次與日式鮮奶油的輕盈空氣感，捨棄人工香精與色素，堅持每天凌晨四點備料烘焙，只為呈現食材最真實的純粹風味。
+                        </p>
+
+                        <!-- 三大烘焙堅持 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+                            <div class="p-4 rounded-2xl bg-creamVanilla-50 border border-berryPink-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-berryPink-200 text-berryPink-700 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-cow"></i>
+                                </div>
+                                <h4 class="font-bold text-espresso-900 text-sm mb-1">日本北海道生乳</h4>
+                                <p class="text-xs text-espresso-700 leading-relaxed">100% 純生乳鮮奶油打發，入口即化、奶香清爽零負擔。</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-creamVanilla-50 border border-berryPink-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-berryPink-200 text-berryPink-700 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <h4 class="font-bold text-espresso-900 text-sm mb-1">產地直送鮮果</h4>
+                                <p class="text-xs text-espresso-700 leading-relaxed">嚴選大湖豐香草莓、屏東檸檬與台灣小農無毒放牧雞蛋。</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-creamVanilla-50 border border-berryPink-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-berryPink-200 text-berryPink-700 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <h4 class="font-bold text-espresso-900 text-sm mb-1">海藻糖減糖配方</h4>
+                                <p class="text-xs text-espresso-700 leading-relaxed">甜度降低 30%，長輩與小朋友都能安心品嚐整塊蛋糕。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 招牌商品 (Signature Cakes) ==================== -->
+        <section id="signature" class="py-20 md:py-24 bg-creamVanilla-100/70 border-t border-berryPink-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-berryPink-500 font-semibold text-xs sm:text-sm tracking-widest uppercase">SIGNATURE COLLECTION</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-1" data-i18n="sectionSignature">招牌商品</h2>
+                    <p class="text-espresso-700 mt-3 text-sm sm:text-base">每款皆可選擇 6 吋（適合 4-6 人）或 8 吋（適合 8-10 人），附贈質感金色蠟燭與餐盤組。</p>
+                    <div class="w-12 h-1 bg-berryPink-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- 口味分類篩選器 -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="cake-filters">
+                    <button data-filter="all" class="cake-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-berryPink-500 text-white shadow-sm transition-all">
+                        全部招牌
+                    </button>
+                    <button data-filter="cream" class="cake-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-espresso-800 border border-berryPink-200 hover:bg-berryPink-100 transition-all">
+                        鮮奶油戚風
+                    </button>
+                    <button data-filter="cheese" class="cake-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-espresso-800 border border-berryPink-200 hover:bg-berryPink-100 transition-all">
+                        濃郁乳酪・千層
+                    </button>
+                    <button data-filter="tea" class="cake-filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-espresso-800 border border-berryPink-200 hover:bg-berryPink-100 transition-all">
+                        茶香大人味
+                    </button>
+                </div>
+
+                <!-- 招牌商品卡片網格 (JS 動態生成) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="signature-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 本店熱銷 (Bestsellers TOP 4) ==================== -->
+        <section id="bestsellers" class="py-20 md:py-24 bg-white border-t border-berryPink-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-berryPink-500 font-semibold text-xs sm:text-sm tracking-widest uppercase">CUSTOMER FAVORITES</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-1" data-i18n="sectionBestsellers">本店熱銷排行榜</h2>
+                    <p class="text-espresso-700 mt-3 text-sm sm:text-base">根據本季門市與線上預訂真實銷售數據統計，回購率最高的四款人氣冠軍！</p>
+                    <div class="w-12 h-1 bg-berryPink-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- 熱銷 TOP 4 橫向/卡片雙欄排版 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="bestsellers-grid">
+                    <!-- TOP 1 -->
+                    <div class="relative bg-gradient-to-br from-berryPink-50 to-creamVanilla-50 rounded-3xl p-6 border-2 border-berryPink-300 shadow-md flex flex-col sm:flex-row gap-6 items-center">
+                        <div class="absolute -top-3.5 left-6 px-4 py-1 rounded-full bg-berryPink-500 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-crown text-amber-200"></i>
+                            <span>TOP 1 銷售冠軍</span>
+                        </div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=500&q=80" 
+                            alt="初戀草莓生乳戚風" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/F8D7D5/8E3E3E?text=TOP+1+草莓戚風';"
+                            class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover shrink-0 shadow-sm mt-2 sm:mt-0"
+                        >
+                        <div class="flex-1 text-center sm:text-left">
+                            <div class="flex items-center justify-center sm:justify-start gap-2 text-xs text-berryPink-600 font-semibold mb-1">
+                                <span>月銷 1,250+ 顆</span>
+                                <span>•</span>
+                                <span>好評率 99.4%</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-espresso-900 mb-2">初戀草莓生乳戚風</h3>
+                            <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed mb-4">
+                                雙層新鮮大湖草莓夾餡搭配北海道十勝生乳霜，每週一開放預訂即秒殺的鎮店之寶。
+                            </p>
+                            <div class="flex items-center justify-between gap-3 pt-2 border-t border-berryPink-200/70">
+                                <span class="font-bold text-lg text-berryPink-600">NT$ 980 <span class="text-xs font-normal text-espresso-700">/ 6吋</span></span>
+                                <button onclick="addToCartById(1, '6吋')" class="px-4 py-2 rounded-xl bg-berryPink-500 text-white text-xs font-medium hover:bg-berryPink-600 transition-colors">
+                                    + 加入預訂
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOP 2 -->
+                    <div class="relative bg-creamVanilla-50 rounded-3xl p-6 border border-berryPink-200 shadow-sm flex flex-col sm:flex-row gap-6 items-center">
+                        <div class="absolute -top-3.5 left-6 px-4 py-1 rounded-full bg-espresso-800 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-medal text-amber-300"></i>
+                            <span>TOP 2 人氣亞軍</span>
+                        </div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=500&q=80" 
+                            alt="京都宇治抹茶千層" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/F8D7D5/8E3E3E?text=TOP+2+抹茶千層';"
+                            class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover shrink-0 shadow-sm mt-2 sm:mt-0"
+                        >
+                        <div class="flex-1 text-center sm:text-left">
+                            <div class="flex items-center justify-center sm:justify-start gap-2 text-xs text-berryPink-600 font-semibold mb-1">
+                                <span>月銷 940+ 顆</span>
+                                <span>•</span>
+                                <span>茶控必點</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-espresso-900 mb-2">京都宇治丸久小山園千層</h3>
+                            <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed mb-4">
+                                28 層手工法式薄餅皮層層堆疊，微苦回甘的濃厚抹茶香與生乳完美交融。
+                            </p>
+                            <div class="flex items-center justify-between gap-3 pt-2 border-t border-berryPink-200/70">
+                                <span class="font-bold text-lg text-berryPink-600">NT$ 1,120 <span class="text-xs font-normal text-espresso-700">/ 6吋</span></span>
+                                <button onclick="addToCartById(2, '6吋')" class="px-4 py-2 rounded-xl bg-berryPink-500 text-white text-xs font-medium hover:bg-berryPink-600 transition-colors">
+                                    + 加入預訂
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOP 3 -->
+                    <div class="relative bg-creamVanilla-50 rounded-3xl p-6 border border-berryPink-200 shadow-sm flex flex-col sm:flex-row gap-6 items-center">
+                        <div class="absolute -top-3.5 left-6 px-4 py-1 rounded-full bg-berryPink-400 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-award"></i>
+                            <span>TOP 3 經典熱賣</span>
+                        </div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80" 
+                            alt="流心半熟巴斯克乳酪" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/F8D7D5/8E3E3E?text=TOP+3+巴斯克乳酪';"
+                            class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover shrink-0 shadow-sm mt-2 sm:mt-0"
+                        >
+                        <div class="flex-1 text-center sm:text-left">
+                            <div class="flex items-center justify-center sm:justify-start gap-2 text-xs text-berryPink-600 font-semibold mb-1">
+                                <span>月銷 860+ 顆</span>
+                                <span>•</span>
+                                <span>伴手禮首選</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-espresso-900 mb-2">香草籽流心巴斯克乳酪</h3>
+                            <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed mb-4">
+                                高溫烘烤出焦糖琥珀外皮，切開呈現半熟絲滑乳酪流心，搭配馬達加斯加香草莢。
+                            </p>
+                            <div class="flex items-center justify-between gap-3 pt-2 border-t border-berryPink-200/70">
+                                <span class="font-bold text-lg text-berryPink-600">NT$ 780 <span class="text-xs font-normal text-espresso-700">/ 6吋</span></span>
+                                <button onclick="addToCartById(3, '6吋')" class="px-4 py-2 rounded-xl bg-berryPink-500 text-white text-xs font-medium hover:bg-berryPink-600 transition-colors">
+                                    + 加入預訂
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOP 4 -->
+                    <div class="relative bg-creamVanilla-50 rounded-3xl p-6 border border-berryPink-200 shadow-sm flex flex-col sm:flex-row gap-6 items-center">
+                        <div class="absolute -top-3.5 left-6 px-4 py-1 rounded-full bg-berryPink-300 text-espresso-900 text-xs font-bold shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire text-berryPink-600"></i>
+                            <span>TOP 4 慶生指定</span>
+                        </div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" 
+                            alt="法芙娜70%黑巧甘納許" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/F8D7D5/8E3E3E?text=TOP+4+黑巧甘納許';"
+                            class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover shrink-0 shadow-sm mt-2 sm:mt-0"
+                        >
+                        <div class="flex-1 text-center sm:text-left">
+                            <div class="flex items-center justify-center sm:justify-start gap-2 text-xs text-berryPink-600 font-semibold mb-1">
+                                <span>月銷 720+ 顆</span>
+                                <span>•</span>
+                                <span>大人系苦甜</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-espresso-900 mb-2">法芙娜 70% 榛果黑巧蛋糕</h3>
+                            <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed mb-4">
+                                法國 Valrhona 頂級莊園黑巧克力結合酥脆榛果巴芮脆片，層次豐富不甜膩。
+                            </p>
+                            <div class="flex items-center justify-between gap-3 pt-2 border-t border-berryPink-200/70">
+                                <span class="font-bold text-lg text-berryPink-600">NT$ 1,050 <span class="text-xs font-normal text-espresso-700">/ 6吋</span></span>
+                                <button onclick="addToCartById(5, '6吋')" class="px-4 py-2 rounded-xl bg-berryPink-500 text-white text-xs font-medium hover:bg-berryPink-600 transition-colors">
+                                    + 加入預訂
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 網紅推薦 (Influencer & KOL Reviews) ==================== -->
+        <section id="influencers" class="py-20 md:py-24 bg-berryPink-50/80 border-t border-berryPink-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-berryPink-500 font-semibold text-xs sm:text-sm tracking-widest uppercase">INFLUENCER & MEDIA PICKS</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-1" data-i18n="sectionInfluencers">網紅推薦</h2>
+                    <p class="text-espresso-700 mt-3 text-sm sm:text-base">感謝多位美食部落客、生活風格 YouTuber 與甜點鑑賞家的真實開箱推薦！</p>
+                    <div class="w-12 h-1 bg-berryPink-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- 網紅甜點製作／開箱 YouTube 影片嵌入 (16:9 響應式) -->
+                <div class="max-w-4xl mx-auto mb-14 bg-white rounded-3xl p-4 sm:p-6 border border-berryPink-200/80 shadow-md">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 px-1">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+                                <i class="fa-brands fa-youtube text-lg"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-serif font-bold text-base sm:text-lg text-espresso-900" data-i18n="videoTitle">YouTube 熱門開箱：草莓鮮奶油戚風蛋糕製作直擊</h3>
+                                <p class="text-xs text-espresso-700">帶您一探主廚清晨烘焙室的蓬鬆戚風秘訣與新鮮草莓層層夾餡工藝</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-berryPink-100 text-berryPink-700 self-start sm:self-center">
+                            HD 1080P 影音專區
+                        </span>
+                    </div>
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-espresso-900 shadow-inner">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/qtlhdIfojmc" 
+                            title="草莓鮮奶油戚風蛋糕製作影片" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 網紅推薦卡片 1 -->
+                    <article class="bg-white rounded-3xl p-7 border border-berryPink-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-3.5">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" 
+                                        alt="美食部落客 糖糖愛吃甜" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/120x120/F8D7D5/8E3E3E?text=KOL+1';"
+                                        class="w-14 h-14 rounded-full object-cover border-2 border-berryPink-300"
+                                    >
+                                    <div>
+                                        <h3 class="font-bold text-espresso-900">糖糖愛吃甜</h3>
+                                        <p class="text-xs text-berryPink-600 flex items-center gap-1">
+                                            <i class="fa-brands fa-instagram"></i> @sugar_foodie_tw・18.5萬追蹤
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-amber-400 text-xs mb-3 flex gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+
+                            <p class="text-sm text-espresso-700 leading-relaxed italic mb-6">
+                                「他們家的鮮奶油真的會讓人驚艷！完全沒有傳統鮮奶油的油膩感，就像雲朵一樣在舌尖化開，搭配酸甜大湖草莓，我一個人可以輕鬆吃完半顆！」
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-berryPink-100 flex items-center justify-between text-xs">
+                            <span class="px-3 py-1 rounded-full bg-berryPink-100 text-berryPink-700 font-medium">
+                                推薦：初戀草莓生乳戚風
+                            </span>
+                            <a href="#signature" class="text-berryPink-600 font-semibold hover:underline">查看同款 &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- 網紅推薦卡片 2 -->
+                    <article class="bg-white rounded-3xl p-7 border border-berryPink-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-3.5">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
+                                        alt="生活風格頻道 阿哲的咖啡日常" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/120x120/F8D7D5/8E3E3E?text=KOL+2';"
+                                        class="w-14 h-14 rounded-full object-cover border-2 border-berryPink-300"
+                                    >
+                                    <div>
+                                        <h3 class="font-bold text-espresso-900">阿哲的咖啡日常</h3>
+                                        <p class="text-xs text-berryPink-600 flex items-center gap-1">
+                                            <i class="fa-brands fa-youtube"></i> YouTube 訂閱 24萬
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-amber-400 text-xs mb-3 flex gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+
+                            <p class="text-sm text-espresso-700 leading-relaxed italic mb-6">
+                                「身為重度抹茶控，甜語的宇治抹茶千層餅皮薄透有彈性，小山園抹茶的苦韻非常道地，配上一杯手沖淺焙咖啡簡直是週末下午的最高享受。」
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-berryPink-100 flex items-center justify-between text-xs">
+                            <span class="px-3 py-1 rounded-full bg-berryPink-100 text-berryPink-700 font-medium">
+                                推薦：京都宇治抹茶千層
+                            </span>
+                            <a href="#signature" class="text-berryPink-600 font-semibold hover:underline">查看同款 &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- 網紅推薦卡片 3 -->
+                    <article class="bg-white rounded-3xl p-7 border border-berryPink-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-3.5">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" 
+                                        alt="親子生活家 小鹿媽咪手札" 
+                                        onerror="this.onerror=null;this.src='https://placehold.co/120x120/F8D7D5/8E3E3E?text=KOL+3';"
+                                        class="w-14 h-14 rounded-full object-cover border-2 border-berryPink-300"
+                                    >
+                                    <div>
+                                        <h3 class="font-bold text-espresso-900">小鹿媽咪生活手札</h3>
+                                        <p class="text-xs text-berryPink-600 flex items-center gap-1">
+                                            <i class="fa-brands fa-facebook"></i> 粉絲團 12萬追蹤
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-amber-400 text-xs mb-3 flex gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+
+                            <p class="text-sm text-espresso-700 leading-relaxed italic mb-6">
+                                「今年寶寶週歲與長輩慶生都訂這家！減糖海藻糖配方讓阿公阿嬤也讚不絕口，包裝禮盒精緻又有質感，拍照起來超級上相！」
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-berryPink-100 flex items-center justify-between text-xs">
+                            <span class="px-3 py-1 rounded-full bg-berryPink-100 text-berryPink-700 font-medium">
+                                推薦：伯爵無花果戚風
+                            </span>
+                            <a href="#signature" class="text-berryPink-600 font-semibold hover:underline">查看同款 &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 名片 (Digital Business Card & Contact) ==================== -->
+        <section id="business-card" class="py-20 md:py-24 bg-white border-t border-berryPink-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-berryPink-500 font-semibold text-xs sm:text-sm tracking-widest uppercase">BUSINESS CARD & STORE INFO</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-1" data-i18n="sectionCard">品牌名片</h2>
+                    <p class="text-espresso-700 mt-3 text-sm sm:text-base">點擊名片可翻轉檢視門市地圖與交通指南，或直接於右側填寫蛋糕客製與預訂需求。</p>
+                    <div class="w-12 h-1 bg-berryPink-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- 左側：互動式正反雙面精美名片 -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="w-full max-w-md perspective-1000">
+                            <div id="flip-card-inner" class="relative w-full h-[310px] sm:h-[320px] preserve-3d cursor-pointer" onclick="toggleBusinessCard()">
+                                
+                                <!-- 名片正面 (Front) -->
+                                <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-berryPink-100 via-creamVanilla-50 to-berryPink-200/80 border-2 border-berryPink-300 shadow-xl p-7 sm:p-8 flex flex-col justify-between">
+                                    <div class="flex justify-between items-start">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 rounded-2xl bg-berryPink-500 text-white flex items-center justify-center shadow">
+                                                <i class="fa-solid fa-cake-candles text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-serif text-2xl font-bold text-espresso-900 tracking-wide">甜語烘焙坊</h3>
+                                                <p class="text-xs tracking-widest text-berryPink-700 uppercase font-semibold">Sweet Whisper Patisserie</p>
+                                            </div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-white/80 text-[11px] font-medium text-berryPink-700 border border-berryPink-200">
+                                            <i class="fa-solid fa-rotate mr-1"></i>點擊翻面
+                                        </span>
+                                    </div>
+
+                                    <div class="space-y-2 text-xs sm:text-sm text-espresso-800 my-2">
+                                        <p class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-user-chef text-berryPink-600 w-4 text-center"></i>
+                                            <span>主廚兼創辦人：<strong>蘇語晴 Claire Su</strong></span>
+                                        </p>
+                                        <p class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-phone text-berryPink-600 w-4 text-center"></i>
+                                            <span>預訂專線：<strong>(06) 238-8899</strong></span>
+                                        </p>
+                                        <p class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-clock text-berryPink-600 w-4 text-center"></i>
+                                            <span>營業時間：週二至週日 11:00 - 20:00（週一公休）</span>
+                                        </p>
+                                        <p class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-location-dot text-berryPink-600 w-4 text-center"></i>
+                                            <span>門市地址：台南市東區長榮路二段 168 號</span>
+                                        </p>
+                                    </div>
+
+                                    <div class="flex items-center justify-between pt-3 border-t border-berryPink-300/60 text-xs text-berryPink-700 font-medium">
+                                        <span>LINE 官方帳號：@sweetwhisper</span>
+                                        <span>IG：@sweetwhisper.cake</span>
+                                    </div>
+                                </div>
+
+                                <!-- 名片背面 (Back - 取貨須知與社群 QR 示意) -->
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-espresso-900 text-creamVanilla-50 border-2 border-berryPink-400 shadow-xl p-7 sm:p-8 flex flex-col justify-between">
+                                    <div class="flex justify-between items-center border-b border-espresso-700 pb-3">
+                                        <div>
+                                            <p class="text-xs text-berryPink-300 tracking-widest uppercase">PICKUP & DELIVERY GUIDE</p>
+                                            <h4 class="font-serif text-lg font-bold text-white">訂購與冷藏保存小叮嚀</h4>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-espresso-800 text-[11px] text-berryPink-200 border border-espresso-700">
+                                            <i class="fa-solid fa-rotate mr-1"></i>返回正面
+                                        </span>
+                                    </div>
+
+                                    <ul class="space-y-2 text-xs text-creamVanilla-100/90 leading-relaxed">
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-berryPink-400 mt-0.5"></i>
+                                            <span>整模生日蛋糕皆為接單新鮮製作，請於取貨日前 <strong>2 天</strong>完成預訂。</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-berryPink-400 mt-0.5"></i>
+                                            <span>鮮奶油蛋糕離開冷藏請勿超過 <strong>45 分鐘</strong>，門市提供加購保冷袋服務。</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-berryPink-400 mt-0.5"></i>
+                                            <span>提供台南市區專人低溫親送服務（滿 NT$1,800 享免運優惠）。</span>
+                                        </li>
+                                    </ul>
+
+                                    <div class="flex items-center justify-between pt-3 border-t border-espresso-700 text-xs text-berryPink-300">
+                                        <span>甜語烘焙坊 Sweet Whisper</span>
+                                        <span>用甜點記錄每個值得慶祝的日子</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- 名片快捷複製按鈕列 -->
+                        <div class="flex flex-wrap justify-center gap-3 mt-6">
+                            <button onclick="copyText('台南市東區長榮路二段 168 號', '門市地址')" class="px-4 py-2 rounded-xl bg-berryPink-100 text-espresso-900 text-xs font-medium hover:bg-berryPink-200 transition-colors flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy text-berryPink-600"></i>
+                                <span>複製門市地址</span>
+                            </button>
+                            <button onclick="copyText('06-2388899', '訂購電話')" class="px-4 py-2 rounded-xl bg-berryPink-100 text-espresso-900 text-xs font-medium hover:bg-berryPink-200 transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone text-berryPink-600"></i>
+                                <span>複製電話號碼</span>
+                            </button>
+                            <button onclick="copyText('@sweetwhisper', 'LINE 官方帳號')" class="px-4 py-2 rounded-xl bg-berryPink-100 text-espresso-900 text-xs font-medium hover:bg-berryPink-200 transition-colors flex items-center gap-1.5">
+                                <i class="fa-brands fa-line text-emerald-600"></i>
+                                <span>複製 LINE ID</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右側：快速蛋糕預訂 / 客製諮詢表單 -->
+                    <div class="lg:col-span-6 bg-creamVanilla-50 border border-berryPink-200/80 p-7 sm:p-8 rounded-3xl shadow-sm">
+                        <h3 class="font-serif text-xl font-bold text-espresso-900 mb-2">線上預約 / 客製蛋糕諮詢</h3>
+                        <p class="text-xs sm:text-sm text-espresso-700 mb-6">想客製專屬翻糖字牌、雙層派對蛋糕或企業茶會點心？歡迎留下您的需求！</p>
+
+                        <form id="bakery-inquiry-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cust-name" class="block text-xs font-semibold text-espresso-800 mb-1">訂購人姓名 *</label>
+                                    <input type="text" id="cust-name" required placeholder="請輸入您的稱呼" class="w-full px-4 py-2.5 rounded-xl bg-white border border-berryPink-200 focus:border-berryPink-500 focus:ring-2 focus:ring-berryPink-200 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="cust-phone" class="block text-xs font-semibold text-espresso-800 mb-1">聯絡電話 / LINE *</label>
+                                    <input type="text" id="cust-phone" required placeholder="0912-345-678" class="w-full px-4 py-2.5 rounded-xl bg-white border border-berryPink-200 focus:border-berryPink-500 focus:ring-2 focus:ring-berryPink-200 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="pickup-date" class="block text-xs font-semibold text-espresso-800 mb-1">預計取貨日期 *</label>
+                                    <input type="date" id="pickup-date" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-berryPink-200 focus:border-berryPink-500 focus:ring-2 focus:ring-berryPink-200 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="cake-interest" class="block text-xs font-semibold text-espresso-800 mb-1">感興趣的品項</label>
+                                    <select id="cake-interest" class="w-full px-4 py-2.5 rounded-xl bg-white border border-berryPink-200 focus:border-berryPink-500 focus:ring-2 focus:ring-berryPink-200 outline-none text-sm">
+                                        <option value="初戀草莓生乳戚風">初戀草莓生乳戚風</option>
+                                        <option value="京都宇治丸久小山園千層">京都宇治丸久小山園千層</option>
+                                        <option value="香草籽流心巴斯克乳酪">香草籽流心巴斯克乳酪</option>
+                                        <option value="伯爵紅茶無花果戚風">伯爵紅茶無花果戚風</option>
+                                        <option value="法芙娜 70% 榛果黑巧蛋糕">法芙娜 70% 榛果黑巧蛋糕</option>
+                                        <option value="客製化慶生蛋糕諮詢">客製化慶生蛋糕諮詢</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="cust-note" class="block text-xs font-semibold text-espresso-800 mb-1">備註需求（如：巧克力插牌文字、蠟燭數字）</label>
+                                <textarea id="cust-note" rows="3" placeholder="例如：需要 Happy Birthday 巧克力牌、問號蠟燭 1 支..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-berryPink-200 focus:border-berryPink-500 focus:ring-2 focus:ring-berryPink-200 outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-berryPink-500 text-white font-medium shadow-md shadow-berryPink-500/20 hover:bg-berryPink-600 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                                <span>送出預約諮詢單</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 門市位置 Google Maps 響應式嵌入 -->
+                <div class="mt-12 bg-creamVanilla-50 border border-berryPink-200/80 rounded-3xl p-5 sm:p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-berryPink-200 text-berryPink-700 flex items-center justify-center">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-espresso-900" data-i18n="mapTitle">門市位置與交通地圖</h3>
+                                <p class="text-xs text-espresso-700">台南市東區長榮路二段 168 號（鄰近成功大學・附設機車臨停區）</p>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=台南市東區長榮路二段168號" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-berryPink-600 hover:underline flex items-center gap-1 self-start sm:self-center">
+                            <span>在 Google 地圖開啟導航</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div class="w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-berryPink-200 shadow-inner bg-berryPink-100">
+                        <iframe
+                            title="甜語烘焙坊門市 Google 地圖"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=台南市東區長榮路二段168號&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 頁尾 (Footer 與訪客計數器) ==================== -->
+    <footer class="bg-espresso-900 text-creamVanilla-200/80 py-10 border-t border-espresso-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row justify-between items-center gap-6 text-sm">
+            <div class="flex flex-col items-center lg:items-start gap-2">
+                <div class="flex items-center gap-2.5 text-white font-serif font-bold">
+                    <span class="w-7 h-7 rounded-lg bg-berryPink-500 text-white flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </span>
+                    <span>甜語烘焙坊 Sweet Whisper Patisserie</span>
+                </div>
+                <p class="text-xs text-creamVanilla-200/50">&copy; 2026 Sweet Whisper Patisserie. All rights reserved.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-5 text-xs">
+                <a href="#home" data-i18n="navHome" class="hover:text-berryPink-300 transition-colors">首頁</a>
+                <a href="#brand-story" data-i18n="navStory" class="hover:text-berryPink-300 transition-colors">店名介紹</a>
+                <a href="#signature" data-i18n="navSignature" class="hover:text-berryPink-300 transition-colors">招牌商品</a>
+                <a href="#bestsellers" data-i18n="navBestsellers" class="hover:text-berryPink-300 transition-colors">本店熱銷</a>
+                <a href="#influencers" data-i18n="navInfluencers" class="hover:text-berryPink-300 transition-colors">網紅推薦</a>
+                <a href="#business-card" data-i18n="navCard" class="hover:text-berryPink-300 transition-colors">名片</a>
+            </div>
+
+            <!-- 精緻訪客計數器卡片 (localStorage 自動累加) -->
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-espresso-800 border border-berryPink-400/40 shadow-inner">
+                <div class="w-8 h-8 rounded-xl bg-berryPink-500/20 text-berryPink-300 flex items-center justify-center">
+                    <i class="fa-solid fa-eye text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <p class="text-[10px] tracking-wider text-berryPink-200 uppercase font-semibold" data-i18n="visitorLabel">累計瀏覽人次</p>
+                    <p id="visitor-count" class="font-mono text-base font-bold text-white tracking-widest leading-none mt-0.5">12,840</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 蛋糕詳細介紹與尺寸選擇彈窗 (Cake Detail Modal) ==================== -->
+    <div id="cake-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-berryPink-200">
+            <div class="relative h-56 sm:h-64 bg-berryPink-100">
+                <img id="modal-cake-img" src="" alt="蛋糕預覽" class="w-full h-full object-cover">
+                <button id="close-cake-modal" aria-label="關閉視窗" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-espresso-900 hover:bg-berryPink-500 hover:text-white flex items-center justify-center shadow transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modal-cake-tag" class="absolute bottom-4 left-4 px-3.5 py-1 rounded-full text-xs font-semibold bg-berryPink-500 text-white shadow">
+                    招牌系列
+                </span>
+            </div>
+            <div class="p-6 sm:p-7">
+                <div class="flex justify-between items-start gap-4 mb-2">
+                    <h3 id="modal-cake-name" class="font-serif text-2xl font-bold text-espresso-900">蛋糕名稱</h3>
+                    <span id="modal-cake-price" class="font-bold text-xl text-berryPink-600 shrink-0">NT$ 980</span>
+                </div>
+                <p id="modal-cake-desc" class="text-sm text-espresso-700 leading-relaxed mb-5">
+                    詳細風味描述。
+                </p>
+
+                <!-- 原料標籤 -->
+                <div class="mb-5">
+                    <p class="text-xs font-bold text-espresso-700/70 mb-2">嚴選食材成分</p>
+                    <div id="modal-cake-ingredients" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- 尺寸切換選擇 -->
+                <div class="mb-6">
+                    <p class="text-xs font-bold text-espresso-700/70 mb-2">選擇蛋糕尺寸</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="size-6-btn" onclick="selectModalSize('6吋')" class="py-2.5 px-4 rounded-xl border-2 border-berryPink-500 bg-berryPink-50 text-espresso-900 text-sm font-semibold transition-all">
+                            6 吋（適合 4-6 人）
+                        </button>
+                        <button type="button" id="size-8-btn" onclick="selectModalSize('8吋')" class="py-2.5 px-4 rounded-xl border border-berryPink-200 bg-white text-espresso-700 text-sm font-medium transition-all">
+                            8 吋（+NT$300 / 8-10人）
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button id="modal-add-cart-btn" class="flex-1 py-3 rounded-2xl bg-berryPink-500 text-white font-medium text-sm hover:bg-berryPink-600 shadow transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>加入預訂清單</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 側邊預訂清單抽屜 (Cart Drawer) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" class="absolute inset-0 bg-espresso-900/50 backdrop-blur-xs"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-creamVanilla-50 shadow-2xl flex flex-col justify-between border-l border-berryPink-200">
+            <div class="p-6 border-b border-berryPink-200 flex items-center justify-between bg-white">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-berryPink-500 text-lg"></i>
+                    <h3 class="font-serif text-lg font-bold text-espresso-900">我的蛋糕預訂清單</h3>
+                </div>
+                <button id="close-cart-btn" aria-label="關閉預訂清單" class="w-9 h-9 rounded-xl hover:bg-berryPink-100 text-espresso-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- 購物車項目動態注入 -->
+            </div>
+
+            <div class="p-6 border-t border-berryPink-200 bg-white space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-espresso-700">預估總金額</span>
+                    <span id="cart-total-price" class="text-xl font-bold text-berryPink-600">NT$ 0</span>
+                </div>
+                <button id="checkout-cart-btn" class="w-full py-3.5 rounded-2xl bg-berryPink-500 text-white font-medium hover:bg-berryPink-600 shadow transition-all">
+                    帶入清單前往預約取貨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 全域通知提示框 (Toast Notification) ==================== -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-espresso-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-berryPink-400/40">
+            <div class="w-6 h-6 rounded-full bg-berryPink-500 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-xs"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium">操作成功！</p>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 互動腳本 ==================== -->
+    <script>
+        // 1. 招牌蛋糕資料庫
+        const cakesData = [
+            {
+                id: 1,
+                name: "初戀草莓生乳戚風",
+                category: "cream",
+                categoryLabel: "鮮奶油戚風",
+                price6: 980,
+                summary: "新鮮大湖草莓與北海道十勝生乳霜的經典協奏曲。",
+                description: "鬆軟濕潤的香草戚風蛋糕體，夾入兩層滿滿的新鮮大湖豐香草莓與自製草莓果醬，外層抹上輕盈不膩的日本中澤鮮奶油。",
+                image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["大湖新鮮草莓", "日本中澤鮮奶油", "放牧土雞蛋", "日本海藻糖"]
+            },
+            {
+                id: 2,
+                name: "京都宇治丸久小山園千層",
+                category: "tea",
+                categoryLabel: "茶香大人味",
+                price6: 1120,
+                summary: "28 層手工煎製薄餅，濃厚抹茶尾韻回甘迷人。",
+                description: "嚴選京都宇治丸久小山園若竹抹茶粉，職人工法手工煎製 28 層 0.5mm 蛋皮，層層抹入抹茶生乳香緹，入口即化茶香四溢。",
+                image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["小山園若竹抹茶", "法國發酵奶油", "北海道生乳", "低筋小麥粉"]
+            },
+            {
+                id: 3,
+                name: "香草籽流心巴斯克乳酪",
+                category: "cheese",
+                categoryLabel: "濃郁乳酪・千層",
+                price6: 780,
+                summary: "焦香微苦外皮包裹半熟流心乳酪，濃郁卻不厚重。",
+                description: "採用澳洲頂級奶油乳酪與馬達加斯加天然香草莢，高溫短時烘烤出迷人焦糖色澤，冷藏後品嚐如冰淇淋般綿密滑順。",
+                image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["澳洲奶油乳酪", "馬達加斯加香草莢", "動物性鮮奶油", "上白糖"]
+            },
+            {
+                id: 4,
+                name: "伯爵紅茶無花果戚風",
+                category: "tea",
+                categoryLabel: "茶香大人味",
+                price6: 1020,
+                summary: "皇家伯爵茶葉研磨入餡，點綴新鮮甜美無花果。",
+                description: "將英國皇家 Twinings 伯爵茶葉細磨拌入戚風蛋糕與鮮奶油中，佛手柑清香與新鮮無花果的淡雅蜜香交織出優雅大人味。",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["英國皇家伯爵茶", "新鮮無花果", "北海道生乳", "台灣龍眼蜜"]
+            },
+            {
+                id: 5,
+                name: "法芙娜 70% 榛果黑巧蛋糕",
+                category: "cream",
+                categoryLabel: "鮮奶油戚風",
+                price6: 1050,
+                summary: "法國頂級黑巧克力甘納許搭配酥脆榛果巴芮脆片。",
+                description: "使用法國 Valrhona 70% 瓜納拉黑巧克力製作絲滑甘納許，夾層加入法國進口焦糖榛果脆片，苦甜醇厚、層次分明。",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["法芙娜 70% 黑巧", "榛果巴芮脆片", "法國依思尼奶油", "可可粉"]
+            },
+            {
+                id: 6,
+                name: "白桃烏龍生乳千層",
+                category: "cheese",
+                categoryLabel: "濃郁乳酪・千層",
+                price6: 1080,
+                summary: "台灣高山凍頂烏龍茶香遇上多汁水蜜桃果肉。",
+                description: "將台灣烘焙凍頂烏龍茶葉低溫冷萃融入生乳霜，搭配清甜水蜜桃果丁與手工千層餅皮，清爽果茶香氣深受女性顧客喜愛。",
+                image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["高山凍頂烏龍", "甜白桃果肉", "日本十勝生乳", "放牧雞蛋"]
+            }
+        ];
+
+        // 2. 渲染招牌商品卡片
+        const signatureGrid = document.getElementById('signature-grid');
+        function renderSignatureCakes(filter = 'all') {
+            const list = filter === 'all' ? cakesData : cakesData.filter(c => c.category === filter);
+            signatureGrid.innerHTML = list.map(cake => `
+                <article class="group bg-white rounded-3xl overflow-hidden border border-berryPink-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-berryPink-100 cursor-pointer" onclick="openCakeModal(${cake.id})">
+                        <img 
+                            src="${cake.image}" 
+                            alt="${cake.name}" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/F8D7D5/8E3E3E?text=${encodeURIComponent(cake.name)}';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-berryPink-700 shadow-sm">
+                            ${cake.categoryLabel}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-2">
+                                <h3 class="font-serif text-lg font-bold text-espresso-900 group-hover:text-berryPink-600 transition-colors cursor-pointer" onclick="openCakeModal(${cake.id})">
+                                    ${cake.name}
+                                </h3>
+                                <span class="font-bold text-berryPink-600 shrink-0">NT$ ${cake.price6}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-espresso-700 leading-relaxed mb-4">
+                                ${cake.summary}
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${cake.ingredients.slice(0, 3).map(ing => `<span class="px-2.5 py-0.5 rounded-md text-[11px] bg-creamVanilla-100 text-espresso-800 border border-berryPink-200/50">${ing}</span>`).join('')}
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="openCakeModal(${cake.id})" class="py-2.5 px-3 rounded-xl bg-berryPink-100 text-espresso-900 font-medium text-xs hover:bg-berryPink-200 transition-colors">
+                                    規格與詳情
+                                </button>
+                                <button onclick="addToCartById(${cake.id}, '6吋')" class="py-2.5 px-3 rounded-xl bg-berryPink-500 text-white font-medium text-xs hover:bg-berryPink-600 transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                    <span>加入預訂</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+        renderSignatureCakes('all');
+
+        // 3. 招牌商品篩選按鈕
+        const cakeFilterBtns = document.querySelectorAll('.cake-filter-btn');
+        cakeFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                cakeFilterBtns.forEach(b => {
+                    b.classList.remove('bg-berryPink-500', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-espresso-800', 'border', 'border-berryPink-200');
+                });
+                btn.classList.remove('bg-white', 'text-espresso-800', 'border', 'border-berryPink-200');
+                btn.classList.add('bg-berryPink-500', 'text-white', 'shadow-sm');
+                renderSignatureCakes(btn.dataset.filter);
+            });
+        });
+
+        // 4. 蛋糕詳情彈窗與尺寸切換邏輯
+        let currentModalCake = null;
+        let currentModalSize = '6吋';
+        const cakeModal = document.getElementById('cake-modal');
+
+        function openCakeModal(id) {
+            const cake = cakesData.find(c => c.id === id);
+            if (!cake) return;
+            currentModalCake = cake;
+            currentModalSize = '6吋';
+
+            document.getElementById('modal-cake-img').src = cake.image;
+            document.getElementById('modal-cake-tag').textContent = cake.categoryLabel;
+            document.getElementById('modal-cake-name').textContent = cake.name;
+            document.getElementById('modal-cake-desc').textContent = cake.description;
+            document.getElementById('modal-cake-ingredients').innerHTML = cake.ingredients.map(i => 
+                `<span class="px-3 py-1 rounded-lg text-xs font-medium bg-berryPink-100 text-berryPink-700">${i}</span>`
+            ).join('');
+
+            selectModalSize('6吋');
+            cakeModal.classList.remove('hidden');
+            cakeModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function selectModalSize(size) {
+            currentModalSize = size;
+            if (!currentModalCake) return;
+            const price = size === '6吋' ? currentModalCake.price6 : currentModalCake.price6 + 300;
+            document.getElementById('modal-cake-price').textContent = `NT$ ${price}`;
+
+            const btn6 = document.getElementById('size-6-btn');
+            const btn8 = document.getElementById('size-8-btn');
+            if (size === '6吋') {
+                btn6.className = "py-2.5 px-4 rounded-xl border-2 border-berryPink-500 bg-berryPink-50 text-espresso-900 text-sm font-semibold transition-all";
+                btn8.className = "py-2.5 px-4 rounded-xl border border-berryPink-200 bg-white text-espresso-700 text-sm font-medium transition-all";
+            } else {
+                btn8.className = "py-2.5 px-4 rounded-xl border-2 border-berryPink-500 bg-berryPink-50 text-espresso-900 text-sm font-semibold transition-all";
+                btn6.className = "py-2.5 px-4 rounded-xl border border-berryPink-200 bg-white text-espresso-700 text-sm font-medium transition-all";
+            }
+        }
+
+        document.getElementById('modal-add-cart-btn').addEventListener('click', () => {
+            if (currentModalCake) {
+                addToCartById(currentModalCake.id, currentModalSize);
+                closeCakeModal();
+            }
+        });
+
+        function closeCakeModal() {
+            cakeModal.classList.add('hidden');
+            cakeModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('close-cake-modal').addEventListener('click', closeCakeModal);
+        cakeModal.addEventListener('click', e => { if (e.target === cakeModal) closeCakeModal(); });
+
+        // 5. 預訂清單 (Shopping Cart) 功能
+        let cart = [];
+        const cartDrawer = document.getElementById('cart-drawer');
+
+        function addToCartById(id, size = '6吋') {
+            const cake = cakesData.find(c => c.id === id);
+            if (!cake) return;
+            const unitPrice = size === '6吋' ? cake.price6 : cake.price6 + 300;
+            const existing = cart.find(item => item.id === id && item.size === size);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: cake.id, name: cake.name, size, price: unitPrice, image: cake.image, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`已將「${cake.name} (${size})」加入預訂清單！`);
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total-price').textContent = `NT$ ${totalPrice.toLocaleString()}`;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 text-espresso-700/60">
+                        <i class="fa-solid fa-cake-candles text-4xl text-berryPink-300 mb-3"></i>
+                        <p class="text-sm font-medium">目前預訂清單還是空的喔</p>
+                        <p class="text-xs mt-1">快去挑選喜歡的招牌手工蛋糕吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-2xl border border-berryPink-200/70 shadow-xs">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-espresso-900 truncate">${item.name}</h4>
+                        <span class="inline-block text-[11px] px-2 py-0.5 rounded bg-berryPink-100 text-berryPink-700 mt-0.5">${item.size}</span>
+                        <p class="text-xs font-bold text-berryPink-600 mt-1">NT$ ${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-berryPink-100 text-espresso-900 hover:bg-berryPink-200 text-xs font-bold">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-berryPink-100 text-espresso-900 hover:bg-berryPink-200 text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        updateCartUI();
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+            cartDrawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        function closeCartDrawer() {
+            cartDrawer.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+        // 帶入購物車清單到名片預約表單
+        document.getElementById('checkout-cart-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast('請先加入至少一顆蛋糕再進行預約喔！');
+                return;
+            }
+            const summaryText = cart.map(i => `${i.name}(${i.size}) x${i.qty}`).join('、');
+            document.getElementById('cust-note').value = `預訂清單明細：${summaryText}`;
+            closeCartDrawer();
+            document.getElementById('business-card').scrollIntoView({ behavior: 'smooth' });
+            showToast('已將您的蛋糕清單自動填入下方預約表單！');
+        });
+
+        // 6. 數位名片正反面翻轉
+        function toggleBusinessCard() {
+            document.getElementById('flip-card-inner').classList.toggle('rotate-y-180');
+        }
+
+        // 7. 一鍵複製門市資訊 (使用 execCommand 相容 iFrame)
+        function copyText(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`已成功複製${label}：${text}`);
+            } catch (err) {
+                showToast(`請手動複製${label}：${text}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 8. 預約表單送出處理
+        document.getElementById('bakery-inquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            showToast(`謝謝 ${name}！我們已收到您的蛋糕預約諮詢，將盡快與您聯繫確認。`);
+            this.reset();
+        });
+
+        // 9. 手機版選單與滾動高亮 (ScrollSpy)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars', !isHidden);
+            menuIcon.classList.toggle('fa-xmark', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 130) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-nav') === current) {
+                    link.classList.add('bg-berryPink-200/70', 'text-espresso-900');
+                    link.classList.remove('text-espresso-700');
+                } else {
+                    link.classList.remove('bg-berryPink-200/70', 'text-espresso-900');
+                    link.classList.add('text-espresso-700');
+                }
+            });
+        });
+
+        // 10. Toast 提示框
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // 11. 訪客計數器 (使用 localStorage，起始基數 12,840)
+        (function initVisitorCounter() {
+            const STORAGE_KEY = 'sweet_whisper_visitor_count';
+            const BASE_COUNT = 12840;
+            try {
+                let currentCount = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+                if (isNaN(currentCount) || currentCount < BASE_COUNT) {
+                    currentCount = BASE_COUNT;
+                } else {
+                    currentCount += 1;
+                }
+                localStorage.setItem(STORAGE_KEY, currentCount);
+                const el = document.getElementById('visitor-count');
+                if (el) el.textContent = currentCount.toLocaleString();
+            } catch (e) {
+                const el = document.getElementById('visitor-count');
+                if (el) el.textContent = BASE_COUNT.toLocaleString();
+            }
+        })();
+
+        // 12. 中 / 英 / 日文 多語系切換字典 (i18n)
+        const i18nDict = {
+            zh: {
+                marqueeText: '<i class="fa-solid fa-bullhorn text-amber-200"></i> 新開幕優惠：全館手工蛋糕任選兩件享 9 折、滿千免運 ｜ 聖誕草莓季限定開放預訂中 ｜ 每日清晨新鮮現做，限量供應',
+                navHome: '首頁',
+                navStory: '店名介紹',
+                navSignature: '招牌商品',
+                navBestsellers: '本店熱銷',
+                navInfluencers: '網紅推薦',
+                navCard: '名片',
+                cartBtn: '預訂清單',
+                heroBadge: '<i class="fa-solid fa-sparkles text-berryPink-400"></i> 每日清晨新鮮現烤・日本中澤鮮奶油使用',
+                heroTitle: '把沒說出口的溫柔，<br>揉進每一口<span class="text-berryPink-500">雲朵般甜點</span>',
+                heroDesc: '歡迎來到「甜語烘焙坊」。我們堅持減糖 30% 的法日式黃金配方，嚴選台灣小農鮮果與法國發酵奶油，為您的生日慶典與日常午後獻上最純粹的幸福滋味。',
+                heroCtaPrimary: '探索招牌商品',
+                heroCtaSecondary: '查看門市名片',
+                sectionStory: '店名介紹',
+                sectionSignature: '招牌商品',
+                sectionBestsellers: '本店熱銷排行榜',
+                sectionInfluencers: '網紅推薦',
+                sectionCard: '品牌名片',
+                videoTitle: 'YouTube 熱門開箱：草莓鮮奶油戚風蛋糕製作直擊',
+                mapTitle: '門市位置與交通地圖',
+                visitorLabel: '累計瀏覽人次'
+            },
+            en: {
+                marqueeText: '<i class="fa-solid fa-bullhorn text-amber-200"></i> Grand Opening: 10% OFF any 2 handmade cakes & Free Shipping over NT$1,000 ｜ Winter Strawberry Season Open for Pre-order!',
+                navHome: 'Home',
+                navStory: 'Our Story',
+                navSignature: 'Signature',
+                navBestsellers: 'Bestsellers',
+                navInfluencers: 'Reviews',
+                navCard: 'Contact',
+                cartBtn: 'Cart',
+                heroBadge: '<i class="fa-solid fa-sparkles text-berryPink-400"></i> Freshly Baked Daily · Hokkaido Fresh Cream',
+                heroTitle: 'Softest Whisper of Love,<br>Baked into <span class="text-berryPink-500">Cloud-like Cakes</span>',
+                heroDesc: 'Welcome to Sweet Whisper Patisserie. Using a 30% less-sugar Franco-Japanese recipe, we craft unforgettable desserts with local fresh fruits and French fermented butter.',
+                heroCtaPrimary: 'Explore Cakes',
+                heroCtaSecondary: 'Business Card',
+                sectionStory: 'Brand Story',
+                sectionSignature: 'Signature Collection',
+                sectionBestsellers: 'Customer Bestsellers',
+                sectionInfluencers: 'Influencer Reviews',
+                sectionCard: 'Business Card',
+                videoTitle: 'YouTube Feature: Fresh Strawberry Shortcake Making',
+                mapTitle: 'Store Location & Map',
+                visitorLabel: 'Total Visitors'
+            },
+            ja: {
+                marqueeText: '<i class="fa-solid fa-bullhorn text-amber-200"></i> オープン記念：手作りケーキ2点以上で10%OFF・1,000元以上送料無料 ｜ 冬の苺シーズン限定予約受付中！',
+                navHome: 'ホーム',
+                navStory: 'ブランド紹介',
+                navSignature: '看板商品',
+                navBestsellers: '人気ランキング',
+                navInfluencers: '口コミ推薦',
+                navCard: 'ショップカード',
+                cartBtn: '予約リスト',
+                heroBadge: '<i class="fa-solid fa-sparkles text-berryPink-400"></i> 毎朝焼き上げ・北海道産生クリーム使用',
+                heroTitle: '言葉にできない優しさを、<br>ひと口の<span class="text-berryPink-500">ふわふわスイーツ</span>に',
+                heroDesc: '「甜語烘焙坊 Sweet Whisper」へようこそ。糖質30%オフの日仏黄金レシピで、台湾産旬のフルーツとフランス産発酵バターを贅沢に使用した幸せのケーキをお届けします。',
+                heroCtaPrimary: '看板商品を見る',
+                heroCtaSecondary: 'ショップカード',
+                sectionStory: 'ブランド紹介',
+                sectionSignature: '看板商品',
+                sectionBestsellers: '当店人気ランキング',
+                sectionInfluencers: 'インフルエンサー推薦',
+                sectionCard: 'ショップカード',
+                videoTitle: 'YouTube 話題の動画：苺のショートケーキ作り密着',
+                mapTitle: '店舗アクセス・地図',
+                visitorLabel: '累計訪問者数'
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = i18nDict[lang] || i18nDict.zh;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('bg-white', 'text-berryPink-700', 'shadow-xs');
+                    btn.classList.remove('text-espresso-700');
+                } else {
+                    btn.classList.remove('bg-white', 'text-berryPink-700', 'shadow-xs');
+                    btn.classList.add('text-espresso-700');
+                }
+            });
+            const labels = { zh: '繁體中文', en: 'English', ja: '日本語' };
+            showToast(`已切換語言：${labels[lang]}`);
+        }
+    </script>
+</body>
+</html>
